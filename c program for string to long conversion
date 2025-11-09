@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <errno.h> 
+
+int main() {
+    char decimal_str[] = "1234567890";
+    char hex_str[] = "0xdeadbeef"; 
+    char error_str[] = "99999999999999999999";
+    char partial_str[] = "42apples";
+    char* endptr;
+ printf("--- String to Long (strtol) Conversion ---\n");
+    result = strtol(decimal_str, &endptr, 10);
+    printf("1. Decimal String \"%s\" -> Long: %ld\n", decimal_str, result);
+    if (*endptr == '\0') {
+        printf("   -> Successful conversion.\n");
+    }
+    result = strtol(hex_str, &endptr, 16);
+    printf("2. Hex String \"%s\" -> Long: %ld\n", hex_str, result);
+    result = strtol(partial_str, &endptr, 10);
+    printf("3. Partial String \"%s\" -> Long: %ld\n", partial_str, result);
+    printf("   -> Remaining string starts at: \"%s\"\n", endptr);
+    errno = 0; 
+    result = strtol(error_str, &endptr, 10);
+      printf("4. Overflow String \"%s\" -> Long: %ld\n", error_str, result);
+   if (errno == ERANGE) {
+        printf("   -> ERROR: Value is outside the range of 'long'.\n");
+  }
+ return 0;
+}
